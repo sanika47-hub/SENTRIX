@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>SENTRIX • Digital Defence</title>
+        <link rel="icon" href="/favicon.svg">
+        <link rel="stylesheet" href="/style.css">
+    </head>
+    <body>
+        <header>
+            <div class="brand">
+                <div class="logo">S</div>
+                <div>
+                    <strong>SENTRIX</strong>
+                    <small>INTELLIGENCE BEFORE INTERACTION</small>
+                </div>
+            </div>
+            <span class="status">● LOCAL ANALYSIS / 1.0</span>
+        </header>
+        <div class="shell">
+            <nav class="nav" id="nav">
+                <p class="eyebrow">Defence modules</p>
+                <button data-view="overview" class="active">01 / Command centre</button>
+                <button data-view="scam">02 / ScamShield + LinkGuard</button>
+                <button data-view="vault">03 / Context vault</button>
+                <button data-view="leak">04 / LeakTrace</button>
+                <button data-view="meta">05 / MetaShield</button>
+                <button data-view="perm">06 / Permission radar</button>
+                <button data-view="hash">07 / FileVerify</button>
+                <button data-view="pass">08 / PassCheck</button>
+                <button data-view="incident">09 / Incident response</button>
+                <button data-view="extension">10 / Pre-click guard</button>
+            </nav>
+            <main class="main">
+                <section id="overview">
+                    <div class="hero">
+                        <div class="eyebrow">Personal security workstation</div>
+                        <h1>Trust is earned.<br>Not assumed.</h1>
+                        <p class="muted">Inspect, question and verify before you interact. Your private inputs stay on this computer unless you deliberately follow an external link.</p>
+                    </div>
+                    <div class="grid">
+                        <article class="panel">
+                            <div class="eyebrow">01 / Threat intelligence</div>
+                            <h2>ScamShield</h2>
+                            <p>Context-aware message analysis and adaptive verification.</p>
+                            <button data-go="scam" class="primary">Analyze a message</button>
+                        </article>
+                        <article class="panel">
+                            <div class="eyebrow">02 / Privacy</div>
+                            <h2>LeakTrace</h2>
+                            <p>Identify likely personal information and secret markers before sharing files.</p>
+                            <button data-go="leak">Inspect a document</button>
+                        </article>
+                        <article class="panel">
+                            <div class="eyebrow">03 / Integrity</div>
+                            <h2>FileVerify</h2>
+                            <p>Compare SHA-256 fingerprints, inspect metadata and create a clean photo copy.</p>
+                            <button data-go="hash">Verify file</button>
+                        </article>
+                    </div>
+                    <div class="panel">
+                        <h2>Privacy by design</h2>
+                        <p>No cloud model, no reputation API, no automated link visits. Analysis is heuristic, not a guarantee of safety. Context records are stored unencrypted in this browser profile; do not enter confidential account information.</p>
+                        <button id="resetAll" class="danger">Erase saved local records</button>
+                    </div>
+                </section>
+                <section id="scam" hidden>
+                    <div class="hero">
+                        <div class="eyebrow">ScamShield / LinkGuard</div>
+                        <h1>Inspect before you click.</h1>
+                        <p class="muted">Paste a suspicious message or URL. No destination is opened during analysis.</p>
+                    </div>
+                    <div class="grid">
+                        <div class="panel">
+                            <label for="message">Message / email text</label>
+                            <textarea id="message" placeholder="Paste text without OTPs or passwords"></textarea>
+                            <div class="field">
+                                <label for="sender">Sender email (optional)</label>
+                                <input id="sender">
+                            </div>
+                            <div class="field">
+                                <label for="org">Claimed organization (optional)</label>
+                                <input id="org">
+                            </div>
+                            <div class="field">
+                                <label for="url">Link (optional, absolute URL)</label>
+                                <input id="url" type="text">
+                            </div>
+                            <div class="row">
+                                <button id="analyze" class="primary">Analyze locally</button>
+                                <button id="demoScam">Load internship demo</button>
+                                <button id="clearScam">Clear</button>
+                            </div>
+                        </div>
+                        <div class="panel">
+                            <h2>Verification questions</h2>
+                            <div class="field">
+                                <label id="expectedLabel" for="expected">Were you expecting this communication?</label>
+                                <select id="expected">
+                                    <option value="unknown">Unsure</option>
+                                    <option value="yes">Yes</option>
+                                    <option value="no">No</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="payment">Are they asking for money or credentials?</label>
+                                <select id="payment">
+                                    <option value="unknown">Unsure</option>
+                                    <option value="yes">Yes</option>
+                                    <option value="no">No</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="verified">Have you independently verified the sender?</label>
+                                <select id="verified">
+                                    <option value="unknown">Unsure</option>
+                                    <option value="yes">Yes</option>
+                                    <option value="no">No</option>
+                                </select>
+                            </div>
+                            <button id="reassess">Reassess with answers</button>
+                        </div>
+                    </div>
+                    <article class="panel" id="scamResult" hidden>
+                        <div class="row">
+                            <h2 id="riskLevel"></h2>
+                            <span class="tag" id="category"></span>
+                        </div>
+                        <div class="metric" id="riskScore"></div>
+                        <p class="muted">Heuristic concern index; not a probability of fraud.</p>
+                        <div id="findings"></div>
+                        <div id="linkResults"></div>
+                        <p id="guidance" class="note"></p>
+                        <div class="row">
+                            <button id="saveIncident">Save redacted findings</button>
+                            <a href="https://cybercrime.gov.in/Webform/cyber_suspect.aspx" target="_blank" rel="noopener noreferrer">Report suspicious activity ↗</a>
+                        </div>
+                        <div id="proceedBox" hidden>
+                            <label class="check"><input type="checkbox" id="ack"> I understand that analysis cannot establish link safety.</label>
+                            <a id="proceed" hidden target="_blank" rel="noopener noreferrer">Open the original link anyway ↗</a>
+                        </div>
+                    </article>
+                </section>
+                <section id="vault" hidden>
+                    <div class="hero">
+                        <div class="eyebrow">Context intelligence</div>
+                        <h1>Expected activity vault</h1>
+                        <p class="muted">Record organization names and expected activities. Only exact organization matches are used for internship context; no automatic email access.</p>
+                    </div>
+                    <div class="panel">
+                        <div class="row">
+                            <div class="field">
+                                <label for="vaultName">Organization / activity</label>
+                                <input id="vaultName">
+                            </div>
+                            <div class="field">
+                                <label for="vaultCategory">Category</label>
+                                <select id="vaultCategory">
+                                    <option>Job / internship</option>
+                                    <option>Banking / payment</option>
+                                    <option>Courier / delivery</option>
+                                    <option>Investment</option>
+                                    <option>Government / authority</option>
+                                    <option>Shopping / prize</option>
+                                    <option>General / unknown</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="vaultDomain">Independently verified domain (optional)</label>
+                                <input id="vaultDomain" placeholder="example.com">
+                            </div>
+                        </div>
+                        <button class="primary" id="addVault">Add record</button>
+                        <p id="vaultMsg" class="error"></p>
+                        <div id="vaultList"></div>
+                    </div>
+                </section>
+                <section id="leak" hidden>
+                    <div class="hero">
+                        <div class="eyebrow">LeakTrace</div>
+                        <h1>Inspect what you share.</h1>
+                        <p class="muted">Format-based detection of potential identifiers, emails, phone numbers and secret markers. Results mask actual values. False positives and missed matches are possible.</p>
+                    </div>
+                    <div class="panel">
+                        <label for="leakText">Paste text</label>
+                        <textarea id="leakText"></textarea>
+                        <div class="field">
+                            <label for="leakFile">Or choose TXT, CSV, JSON, XML, LOG, MD, PDF or DOCX (15 MiB max)</label>
+                            <input type="file" id="leakFile" accept=".txt,.csv,.json,.xml,.log,.md,.pdf,.docx,.env,.py,.js">
+                        </div>
+                        <div class="row">
+                            <button class="primary" id="scanLeak">Scan for exposures</button>
+                            <button id="clearLeak">Clear input</button>
+                        </div>
+                        <div id="leakResult" class="result"></div>
+                    </div>
+                </section>
+                <section id="meta" hidden>
+                    <div class="hero">
+                        <div class="eyebrow">MetaShield</div>
+                        <h1>Leave less behind.</h1>
+                        <p class="muted">Generate a new metadata-stripped PNG from a single-frame JPEG, PNG or WebP. Original stays unchanged; orientation is preserved. Output colour may differ if an embedded colour profile is removed. This is not protection against AI editing.</p>
+                    </div>
+                    <div class="panel">
+                        <input type="file" id="metaFile" accept="image/jpeg,image/png,image/webp">
+                        <button id="cleanMeta" class="primary">Inspect and create clean copy</button>
+                        <div id="metaResult" class="result"></div>
+                        <button id="saveMeta" hidden>Save cleaned PNG</button>
+                    </div>
+                </section>
+                <section id="perm" hidden>
+                    <div class="hero">
+                        <div class="eyebrow">Permission radar</div>
+                        <h1>Question the privileges.</h1>
+                        <p class="muted">Paste a Chrome extension manifest or Android manifest. Recognized sensitive permission names are flagged for review, not automatically deemed malicious.</p>
+                    </div>
+                    <div class="panel">
+                        <textarea id="manifest" placeholder="Paste manifest.json or AndroidManifest.xml"></textarea>
+                        <input type="file" id="manifestFile" accept=".json,.xml,.txt">
+                        <div class="row">
+                            <button class="primary" id="audit">Audit permissions</button>
+                            <button id="permDemo">Load example</button>
+                        </div>
+                        <div id="permResult" class="result"></div>
+                    </div>
+                </section>
+                <section id="hash" hidden>
+                    <div class="hero">
+                        <div class="eyebrow">FileVerify</div>
+                        <h1>Verify the bytes.</h1>
+                        <p class="muted">SHA-256 fingerprints compare exact file contents; a matching hash does not prove a file is safe or authentic unless the reference is trusted.</p>
+                    </div>
+                    <div class="panel">
+                        <div class="field">
+                            <label for="hashFiles">Choose one or multiple files (100 MiB each)</label>
+                            <input id="hashFiles" type="file" multiple>
+                        </div>
+                        <div class="field">
+                            <label for="expectedHash">Trusted expected SHA-256 (optional)</label>
+                            <input id="expectedHash" maxlength="64">
+                        </div>
+                        <button id="hashRun" class="primary">Calculate and compare</button>
+                        <div id="hashResult" class="result"></div>
+                    </div>
+                </section>
+                <section id="pass" hidden>
+                    <div class="hero">
+                        <div class="eyebrow">PassCheck</div>
+                        <h1>Measure password resilience.</h1>
+                        <p class="muted">Local length and pattern heuristics only. Use a sample password, not your actual credentials. No breach database or network lookup.</p>
+                    </div>
+                    <div class="panel">
+                        <label for="password">Sample password</label>
+                        <input id="password" type="password" autocomplete="new-password">
+                        <button id="checkPass" class="primary">Assess sample</button>
+                        <button id="clearPass">Clear</button>
+                        <div id="passResult" class="result"></div>
+                    </div>
+                </section>
+                <section id="incident" hidden>
+                    <div class="hero">
+                        <div class="eyebrow">Incident response</div>
+                        <h1>Act on evidence.</h1>
+                        <p class="muted">Saved reports contain only time, category, score and generic findings — not original messages, sender addresses or URLs.</p>
+                    </div>
+                    <div class="panel">
+                        <h2>Official reporting</h2>
+                        <p>If you suspect fraud, do not pay, share OTPs or install remote-access apps. If financial fraud has occurred in India, contact your bank and call 1930 promptly.</p>
+                        <div class="row">
+                            <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">National Cyber Crime Reporting Portal ↗</a>
+                            <a href="https://cybercrime.gov.in/Webform/cyber_suspect.aspx" target="_blank" rel="noopener noreferrer">Report suspect identifiers ↗</a>
+                        </div>
+                        <p class="muted">Links open official pages; SENTRIX does not submit complaints automatically.</p>
+                    </div>
+                    <div class="panel">
+                        <h2>Local findings</h2>
+                        <div class="row">
+                            <button id="exportInc">Export redacted JSON</button>
+                            <button id="clearInc">Clear reports</button>
+                        </div>
+                        <div id="incidentList"></div>
+                    </div>
+                </section>
+                <section id="extension" hidden>
+                    <div class="hero">
+                        <div class="eyebrow">Pre-click guard</div>
+                        <h1>A pause before navigation.</h1>
+                        <p class="muted">Optional unpacked Chrome extension, included in the project. Use its context menu on any selected message or link, or enable ordinary external link interception on Gmail Web and WhatsApp Web.</p>
+                    </div>
+                    <div class="panel">
+                        <h2>Install on desktop Chrome or Edge</h2>
+                        <p>Open chrome://extensions (or edge://extensions), enable Developer mode, choose Load unpacked and select the project's extension folder. Keep SENTRIX running at 127.0.0.1:8871. Click the extension icon to enable the optional guard. Refresh supported tabs after installation. It does not intercept all navigation types, mobile apps or background requests.</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <footer>SENTRIX / LOCAL FIRST • NO AUTOMATIC EXTERNAL REQUESTS • RESEARCH PROTOTYPE</footer>
+        <script type="module" src="/app.js"></script>
+    </body>
+</html>

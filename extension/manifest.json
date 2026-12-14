@@ -1,0 +1,28 @@
+{
+    "manifest_version": 3,
+    "name": "SENTRIX Pre-click Guard",
+    "version": "1.0.0",
+    "description": "Inspect explicitly selected links and messages using the local SENTRIX workstation.",
+    "permissions": [
+        "contextMenus",
+        "storage"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://mail.google.com/*",
+                "https://web.whatsapp.com/*"
+            ],
+            "js": [
+                "guard.js"
+            ],
+            "run_at": "document_start"
+        }
+    ]
+}
